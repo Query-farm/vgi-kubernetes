@@ -13,7 +13,7 @@
   <a href="https://github.com/Query-farm/vgi-kubernetes/actions/workflows/ci.yml"><img src="https://github.com/Query-farm/vgi-kubernetes/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/Query-farm/vgi-kubernetes/releases/latest"><img src="https://img.shields.io/github/v/release/Query-farm/vgi-kubernetes?sort=semver&color=45632F" alt="Latest release"></a>
   <a href="https://query.farm/products/orchard/connectors/kubernetes/"><img src="https://img.shields.io/badge/docs-Orchard-D9A441" alt="Documentation on Orchard"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-BSD Zero Clause License-blue" alt="License: BSD Zero Clause License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-0BSD-blue" alt="License: 0BSD"></a>
   <a href="https://query.farm/vgi/"><img src="https://query.farm/media-kit/shields/vgi-worker.svg" alt="vgi worker: query.farm" height="20"></a>
 </p>
 
@@ -50,13 +50,22 @@ ATTACH 'kubernetes' AS kubernetes (
 );
 
 -- Namespaces with their pod security enforcement level
-SELECT name, phase, labels['pod-security.kubernetes.io/enforce'] AS enforce FROM kubernetes.main.namespaces ORDER BY name;
+SELECT name, phase, labels['pod-security.kubernetes.io/enforce'] AS enforce
+FROM kubernetes.main.namespaces
+ORDER BY name;
 
 -- Allocatable CPU cores and memory GiB per ready node
-SELECT name, allocatable_cpu_millicores / 1000.0 AS cpu_cores, allocatable_memory_bytes / 2^30 AS memory_gib FROM kubernetes.main.nodes WHERE ready ORDER BY name;
+SELECT name, allocatable_cpu_millicores / 1000.0 AS cpu_cores,
+  allocatable_memory_bytes / 2^30 AS memory_gib
+FROM kubernetes.main.nodes
+WHERE ready
+ORDER BY name;
 
 -- Pods not running or succeeded, with their reason
-SELECT namespace, name, phase, reason FROM kubernetes.main.pods WHERE phase NOT IN ('Running', 'Succeeded') ORDER BY namespace, name;
+SELECT namespace, name, phase, reason
+FROM kubernetes.main.pods
+WHERE phase NOT IN ('Running', 'Succeeded')
+ORDER BY namespace, name;
 ```
 
 ## Credentials
@@ -121,6 +130,6 @@ make check   # everything CI runs: lint, unit tests, SQL tests, metadata lint
 
 ## License
 
-BSD Zero Clause License, see [LICENSE](LICENSE). Written by [Query.Farm](https://query.farm).
+0BSD, see [LICENSE](LICENSE). Written by [Query.Farm](https://query.farm).
 
 Copyright 2026 Query Farm LLC - https://query.farm
